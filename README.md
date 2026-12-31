@@ -86,6 +86,12 @@ guru-cli find 'content:Caleb.*great guy'
 guru-cli verify-by-title 'card title'
 ```
 
+Use `-i` or `--ignore-case` to ignore case in the title. Collection names remain case-sensitive.
+
+```bash
+guru-cli verify-by-title -i --collection 'Engineering' 'getting started'
+```
+
 ### Verify a card by its title with optional collection filtering
 
 ```bash

@@ -6,8 +6,9 @@ import { GuruCard } from '../lib/guru'
 import { checkAuth, handleCardsFilter } from '../lib/helpers'
 
 export default async (cli: any): Promise<void> => {
-    cli.command('verify-by-title <title>', 'Verifies cards by card title.')
-
+    const command = cli
+        .command('verify-by-title <title>', 'Verifies cards by card title.')
+        .option('-i, --ignore-case', 'Ignore case when matching the card title.')
         .option('--collection [collectionName]', 'Filter cards by collection.')
 
         .action(async (title: string, options?: any) => {
@@ -17,7 +18,7 @@ export default async (cli: any): Promise<void> => {
             let filteredCards = handleCardsFilter(
                 `title:"^${title}$"`,
                 cardsRaw,
-                '-i',
+                options,
             ) as GuruCard[]
 
             if (options.collection) {
@@ -56,4 +57,8 @@ export default async (cli: any): Promise<void> => {
                 await guru.verifyCardByID(card)
             }
         })
+
+    // CAC 6 registers only the camelCase alias. Keep the raw name boolean
+    // too, so `--ignore-case title` leaves the title as a positional argument.
+    command.hasOption('i').names.push('ignore-case')
 }
